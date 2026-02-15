@@ -1,0 +1,20 @@
+// Interface comum para as estratégias
+interface FreteStrategy {
+    double calcular(double peso);
+}
+
+// Estratégias concretas
+class FreteExpresso implements FreteStrategy {
+    public double calcular(double peso) { return peso * 10.0; }
+}
+
+class FreteNormal implements FreteStrategy {
+    public double calcular(double peso) { return peso * 5.0; }
+}
+
+// Contexto que usa a estratégia
+class Carrinho {
+    private FreteStrategy frete;
+    public void setFrete(FreteStrategy frete) { this.frete = frete; }
+    public double calcularTotal(double peso) { return frete.calcular(peso); }
+}
